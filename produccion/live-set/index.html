@@ -220,6 +220,15 @@
   .check label:has(input:checked){ color: var(--text-faint); text-decoration: line-through; }
   .check .g{ font-family: var(--font-mono); font-size:.64rem; letter-spacing:.16em; text-transform:uppercase; color: var(--terra); margin-top:.8rem; }
 
+  .jams{ display:grid; gap:.5rem; }
+  .jam{ display:grid; grid-template-columns: 2.4rem 1fr auto; gap:.2rem .9rem; align-items:baseline; background: var(--bg-raised); border:1px solid var(--line-soft); border-left:2px solid var(--line); border-radius:3px; padding:.9rem 1rem; text-decoration:none; color:inherit; }
+  a.jam{ border-left-color: var(--gold); } a.jam:hover{ border-color: var(--gold-soft); border-left-color: var(--gold); background:#1a1510; }
+  .jam .jn{ font-family: var(--font-mono); font-size:.8rem; font-weight:600; color: var(--text-faint); grid-row: span 2; }
+  a.jam .jn{ color: var(--gold); }
+  .jam .jt{ font-family: var(--font-poster); text-transform:uppercase; font-size:1.3rem; line-height:1; }
+  .jam .je{ font-family: var(--font-mono); font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; padding:.2rem .5rem; border:1px solid var(--line); border-radius:2px; color: var(--text-faint); }
+  .jam .je.ok{ background: var(--gold); border-color: var(--gold); color: var(--bg); font-weight:600; }
+  .jam .jd{ grid-column: 2 / -1; color: var(--text-muted); font-size:.9rem; line-height:1.45; }
   footer{ border-top:1px solid var(--line); padding-top:1.2rem; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; font-family: var(--font-mono); font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color: var(--text-faint); }
 </style>
 
@@ -239,6 +248,7 @@
   </dl>
 
   <nav class="toc" aria-label="Secciones">
+    <a href="#jams">Jams</a>
     <a href="#equipo">01 Equipo</a>
     <a href="#conexiones">02 Conexiones</a>
     <a href="#reloj">03 Reloj y MIDI</a>
@@ -249,6 +259,19 @@
     <a href="#antes">08 Antes de tocar</a>
     <a href="#falla">09 Si algo falla</a>
   </nav>
+
+  <!-- ===================== JAMS ===================== -->
+  <section class="mod" id="jams">
+    <div class="mod-head"><span class="mod-num">★</span><h2>Jam del día</h2></div>
+    <p class="sec-nota">Una propuesta por día, paso a paso. Cada una suma una sola cosa nueva.</p>
+    <div class="jams">
+      <a class="jam" href="jam-01/"><span class="jn">01</span><span class="jt">Primer loop</span><span class="jd">Beat en el Digitakt, acordes del microKORG en loop y guitarra con efectos encima. La menor, 124 BPM.</span><span class="je ok">abierta</span></a>
+      <div class="jam"><span class="jn">02</span><span class="jt">El bajo del BeatStep</span><span class="jd">SEQ1 toca el bajo en el microKORG, sincronizado con todo.</span><span class="je">pronto</span></div>
+      <div class="jam"><span class="jn">03</span><span class="jt">Escenas en el APC40</span><span class="jd">Dos partes con dos patrones, y pasar de una a otra sin cortar.</span><span class="je">pronto</span></div>
+      <div class="jam"><span class="jn">04</span><span class="jt">Un lead en Ableton</span><span class="jd">SEQ2 toca un sinte de Ableton. Filtros con las perillas.</span><span class="je">pronto</span></div>
+      <div class="jam"><span class="jn">05</span><span class="jt">El Digitakt por pistas</span><span class="jd">Bombo, hats y clap separados con Overbridge, cada uno con su fader.</span><span class="je">pronto</span></div>
+    </div>
+  </section>
 
   <!-- ===================== 01 EQUIPO ===================== -->
   <section class="mod" id="equipo">
@@ -264,7 +287,7 @@
       <div class="eq"><span class="tag">Sí o sí · el sinte</span><h4>microKORG</h4><p>El bajo (lo toca SEQ1 del BeatStep). En los breaks, cambiás de programa y tocás acordes o un arpegio con el teclado.</p><p class="rol">Rol: bajo + momentos tocados a mano</p><a href="../microkorg/">Ver guía →</a></div>
       <div class="eq"><span class="tag">Sí o sí · lo humano</span><h4>Guitarra eléctrica</h4><p>Riffs cortos con delay, acordes rasgados en el pico, texturas en la intro. Lo que grabás en vivo se vuelve loop. Es lo que hace que sea <i>tu</i> live.</p><p class="rol">Rol: textura, riff y loops grabados en el momento</p></div>
       <div class="eq opc"><span class="tag">Opcional</span><h4>Bajo eléctrico</h4><p>Reemplaza al microKORG en una parte (ideal en el pico o en un tema más indie). Entra por el mismo lugar que la guitarra: una a la vez.</p><p class="rol">Rol: bajo tocado en algún tramo</p></div>
-      <div class="eq opc"><span class="tag">Opcional · ya lo tenés</span><h4>Overbridge</h4><p>Lo instalaste en la clase 02 del Digitakt. Con él, cada pista del Digitakt y cada entrada (guitarra, microKORG) llegan <b>separadas</b> a Ableton, y cada una tiene su fader en el APC40.</p><p class="rol">Rol: nivel 2 del setup de casa</p><a href="../digitakt-ii/clase-02/">Clase 02 →</a></div>
+      <div class="eq opc"><span class="tag">Ya lo usás</span><h4>Overbridge</h4><p>Lo instalaste en la clase 02 del Digitakt. Con él, cada pista del Digitakt y cada entrada (guitarra, microKORG) llegan <b>separadas</b> a Ableton, y cada una tiene su fader en el APC40.</p><p class="rol">Rol: el Digitakt adentro de Ableton (tu setup)</p><a href="../digitakt-ii/clase-02/">Clase 02 →</a></div>
       <div class="eq opc"><span class="tag">Opcional · más adelante</span><h4>Voz + Auto-Tune 7</h4><p>El combo que veníamos armando: si sumás un micrófono, una voz tuneada encima del live. No lo metas hasta la etapa 7 de la rutina.</p><p class="rol">Rol: el plus del final</p><a href="../plugins/autotune-7/">Ficha →</a></div>
     </div>
 
@@ -277,8 +300,8 @@
     <p class="sec-nota">Elegí dónde vas a tocar. El diagrama y la lista de cables cambian.</p>
 
     <div class="tabs" role="tablist" id="esc-tabs">
-      <button role="tab" data-esc="casa" aria-selected="true">En casa · sin placa</button>
-      <button role="tab" data-esc="placa" aria-selected="false">Con placa de audio</button>
+      <button role="tab" data-esc="tu" aria-selected="true">Tu setup · Scarlett</button>
+      <button role="tab" data-esc="casa" aria-selected="false">Sin placa</button>
       <button role="tab" data-esc="fiesta" aria-selected="false">En una fiesta · consola</button>
     </div>
 
@@ -373,7 +396,7 @@
 
     <div class="scroll-x"><table class="tabla">
       <tr><th>#</th><th>Pista</th><th>Qué entra</th><th>Qué le ponés</th></tr>
-      <tr><td>1</td><td>BATERÍA</td><td>Audio del Digitakt (USB o placa). Monitor <b>In</b>.</td><td>Nada. El Digitakt ya trae sus efectos.</td></tr>
+      <tr><td>1</td><td>BATERÍA</td><td>Pista MIDI con el plugin <b>Digitakt II</b> de Overbridge (en tu setup). Para grabarlo, una pista de audio con Audio From: esta pista y Monitor Off.</td><td>Nada. El Digitakt ya trae sus efectos.</td></tr>
       <tr><td>2</td><td>GUITARRA</td><td>Entrada de la guitarra (con Overbridge o placa). Monitor <b>Auto</b>.</td><td>Amp o Pedal, Echo, Reverb. Grabás loops acá.</td></tr>
       <tr><td>3</td><td>MICROKORG</td><td>Entrada del microKORG. Monitor <b>In</b>.</td><td>Un EQ Eight para sacarle graves si choca con el bombo.</td></tr>
       <tr><td>4</td><td>LEAD</td><td>MIDI From: BeatStep Pro, <b>Ch. 2</b>. Monitor <b>In</b>.</td><td>Drift o Wavetable.</td></tr>
@@ -517,6 +540,28 @@
   var W = 170, H = 52;
   var NOMBRES = { gtr:"GUITARRA", bajo:"BAJO (opc.)", mk:"microKORG", bsp:"BEATSTEP PRO", dt:"DIGITAKT II", mac:"MAC · ABLETON", apc:"APC40", placa:"PLACA DE AUDIO", out:"PARLANTES / AURIS", consola:"CONSOLA", pa:"SONIDO DE LA FIESTA" };
   var ESC = {
+    tu: {
+      intro: "Tu setup de casa: la guitarra y el microKORG entran por la Scarlett, el Digitakt entra por USB con Overbridge, y todo se mezcla en Ableton. Cada instrumento tiene su pista, sus efectos y su fader.",
+      nombres: { placa:"SCARLETT 2i4", out:"ROKIT 5" },
+      nodos: { gtr:[30,30], bajo:[30,112], mk:[30,222], bsp:[30,370], placa:[320,60], dt:[580,160], mac:[320,270], out:[580,30], apc:[580,370] },
+      cables: [
+        ["mk","placa","audio","IN 1"], ["gtr","placa","audio","IN 2 · INST"], ["bajo","placa","audio","o IN 2",1],
+        ["placa","out","audio","OUT 1-2"], ["placa","mac","usb",""], ["dt","mac","usb","Overbridge"],
+        ["bsp","mk","midi","MIDI"], ["bsp","mac","usb",""], ["apc","mac","usb",""]
+      ],
+      lista: [
+        ["microKORG <b>L/MONO</b> → Scarlett <b>IN 1</b>","audio","Botón INST de la entrada 1 <b>apagado</b>. En Ableton: pista MK1, Audio From Ext. In → 1."],
+        ["Guitarra → Scarlett <b>IN 2</b>, con <b>INST</b> prendido","audio","Gain 2 tocando fuerte: verde, como mucho amarillo. En Ableton: pista GUITARRA, Ext. In → 2, con tus efectos."],
+        ["Bajo (opcional) → Scarlett <b>IN 2</b>","audio","En lugar de la guitarra."],
+        ["Scarlett <b>OUT 1 y 2</b> → Rokit 5","audio","Prender los Rokit al final y apagarlos primero. MONITOR MIX todo a PLAYBACK (o Direct Monitor apagado), si no escuchás todo dos veces."],
+        ["Scarlett → Mac por <b>USB</b>","usb","En Ableton, Audio Input y Output: <b>Scarlett 2i4</b>, 48000, buffer 128."],
+        ["Digitakt II → Mac por <b>USB</b>, en modo <b>Overbridge</b>","usb","⚙ → USB CONFIG → OVERBRIDGE. En Ableton, pista MIDI con el plugin <b>Digitakt II</b> (Plug-Ins → Elektron). Para grabarlo: pista de audio con Audio From DIGITAKT y Monitor Off. Los cables del MAIN OUT no hacen falta."],
+        ["BeatStep Pro <b>MIDI OUT</b> → microKORG <b>MIDI IN</b>","midi",""],
+        ["BeatStep Pro → Mac por <b>USB</b>","usb",""],
+        ["APC40 → Mac por <b>USB</b> + su fuente","usb",""]
+      ],
+      extra: '<div class="ojo"><span class="t">Ojo · plugins que no abren</span><p>Si al escanear plugins macOS dice que no puede verificar uno (por ejemplo, un Auto-Tune viejo en VST3), tocá Cancelar. Para que no salte más, en Ableton dejá prendidos solo los Audio Units: el plugin del Digitakt está ahí también.</p></div>'
+    },
     casa: {
       intro: "Ableton es el centro: todo llega a la Mac por el USB del Digitakt y sale por la salida de la Mac. No necesitás comprar nada.",
       nodos: { gtr:[30,30], bajo:[30,112], mk:[30,222], bsp:[30,370], dt:[320,60], mac:[320,250], out:[580,250], apc:[580,370] },
@@ -592,7 +637,7 @@
     Object.keys(e.nodos).forEach(function(n){
       var p = e.nodos[n], opc = n === "bajo", centro = n === "mac" || n === "dt";
       s += '<rect x="'+p[0]+'" y="'+p[1]+'" width="'+W+'" height="'+H+'" rx="4" fill="#15120f" stroke="'+(centro?"#e8b04a":"#3a3633")+'" stroke-width="'+(centro?2:1.5)+'"'+(opc?' stroke-dasharray="5 4"':'')+'/>';
-      s += '<text x="'+(p[0]+W/2)+'" y="'+(p[1]+H/2+6)+'" text-anchor="middle" font-family="Anton, sans-serif" font-size="18" letter-spacing=".5" fill="'+(opc?"#6f665c":"#f2ede4")+'">'+NOMBRES[n]+'</text>';
+      s += '<text x="'+(p[0]+W/2)+'" y="'+(p[1]+H/2+6)+'" text-anchor="middle" font-family="Anton, sans-serif" font-size="18" letter-spacing=".5" fill="'+(opc?"#6f665c":"#f2ede4")+'">'+((e.nombres||{})[n]||NOMBRES[n])+'</text>';
     });
     e.cables.forEach(function(c){
       if(!c[3]) return;
@@ -609,11 +654,11 @@
     }).join("");
     $("#esc-extra").innerHTML = e.extra;
     document.querySelectorAll("#esc-tabs button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.esc === k); });
-    store("naya-live-esc", k);
+    store("naya-live-esc2", k);
   }
   document.querySelectorAll("#esc-tabs button").forEach(function(b){ b.addEventListener("click", function(){ dibujar(b.dataset.esc); }); });
-  var escGuardado = store("naya-live-esc");
-  dibujar(ESC[escGuardado] ? escGuardado : "casa");
+  var escGuardado = store("naya-live-esc2");
+  dibujar(ESC[escGuardado] ? escGuardado : "tu");
 
   /* ---------- 04 APC40 ---------- */
   var PISTAS = ["Batería","Guitarra","microKORG","Lead","Perc","Atmós.","Voces","Loops"];

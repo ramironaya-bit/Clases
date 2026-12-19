@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jam 01 · Primer loop · Live set</title>
+<meta name="description" content="Jam 01 del live set: beat en el Digitakt, acordes del microKORG en loop y guitarra con efectos en Ableton. La menor, 124 BPM.">
+<meta name="theme-color" content="#0b0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* Jam del live set: mismo motor que las prácticas del Digitakt II,
+     pero el panel de la derecha muestra qué aparato tocás y qué capas suenan. */
+  :root{
+    --bg:#0b0a0a; --bg-raised:#15120f; --bg-feature:#1a1108; --line:#2e2620; --line-soft:#241e19;
+    --text:#f2ede4; --text-muted:#a89d8e; --text-faint:#6f665c;
+    --gold:#e8b04a; --gold-soft:#8a6c2f; --terra:#e0653a; --sand:#cbb389;
+    --font-display:"Fraunces", ui-serif, Georgia, serif;
+    --font-poster:"Anton", ui-sans-serif, sans-serif;
+    --font-body:"IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono:"IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:var(--font-body); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  a{ color:var(--gold); text-underline-offset:3px; }
+  button:focus-visible, a:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:1.6rem 1.4rem 4rem; }
+
+  .brand{ position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:.9rem; flex-wrap:wrap;
+    background:rgba(11,10,10,.94); backdrop-filter:blur(8px); padding:.7rem 0 .75rem; margin-bottom:2.2rem; border-bottom:1px solid var(--line); }
+  .brand .ctx{ font-family:var(--font-mono); font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--text-faint); text-align:right; }
+  .brand .n{ color:var(--gold); font-weight:600; letter-spacing:.22em; }
+  .brand a.back{ font-family:var(--font-mono); font-size:.74rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:#0b0a0a; background:var(--gold); padding:.55rem .95rem; border-radius:3px; text-decoration:none; white-space:nowrap; }
+  .brand a.back:hover{ background:#f4c46a; }
+
+  .cab{ display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; }
+  h1{ font-family:var(--font-poster); font-weight:400; text-transform:uppercase; font-size:clamp(1.8rem,5vw,2.8rem); line-height:.95; margin:0; }
+  h1 small{ display:block; font-family:var(--font-mono); font-size:.7rem; letter-spacing:.22em; color:var(--terra); margin-bottom:.4rem; }
+  .meta{ font-family:var(--font-mono); font-size:.72rem; color:var(--text-faint); }
+
+  .bloques{ display:flex; gap:.35rem; overflow-x:auto; scrollbar-width:none; margin:0 0 1.2rem; padding-bottom:.2rem; }
+  .bloques::-webkit-scrollbar{ display:none; }
+  .bloques button{ flex:0 0 auto; font-family:var(--font-mono); font-size:.66rem; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); background:transparent; border:1px solid var(--line); border-radius:2px; padding:.35rem .6rem; cursor:pointer; }
+  .bloques button.act{ color:var(--bg); background:var(--gold); border-color:var(--gold); }
+  .bloques button.ok{ border-color:var(--gold-soft); color:var(--gold); }
+  .barra{ height:3px; background:var(--line); margin:-.6rem 0 1.4rem; }
+  .barra i{ display:block; height:100%; width:0; background:var(--gold); transition:width .25s; }
+
+  .escena{ display:grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap:1.6rem; align-items:start; }
+  @media (max-width: 860px){ .escena{ grid-template-columns:1fr; } }
+
+  .paso{ background:var(--bg-raised); border:1px solid var(--line-soft); border-left:2px solid var(--gold); border-radius:3px; padding:1.3rem 1.4rem 1.2rem; }
+  .num{ font-family:var(--font-mono); font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:.35rem; }
+  .paso h2{ font-family:var(--font-poster); font-weight:400; text-transform:uppercase; font-size:clamp(1.5rem,4vw,2rem); line-height:1; margin:0 0 .9rem; }
+  .combo{ font-family:var(--font-mono); font-size:.82rem; color:var(--sand); background:#0f0d0b; border:1px solid var(--line); border-radius:3px; padding:.55rem .75rem; margin:0 0 1rem; }
+  .combo:empty{ display:none; }
+  .txt p{ margin:0 0 .8rem; color:var(--text-muted); }
+  .txt ol, .txt ul{ color:var(--text-muted); padding-left:1.2rem; margin:0 0 .8rem; }
+  .txt li{ margin-bottom:.3rem; }
+  .txt b{ color:var(--text); }
+  .txt table{ border-collapse:collapse; font-size:.88rem; margin:0 0 .9rem; width:100%; }
+  .txt td, .txt th{ border-bottom:1px solid var(--line-soft); padding:.4rem .5rem .4rem 0; text-align:left; color:var(--text-muted); vertical-align:top; }
+  .txt th{ font-family:var(--font-mono); font-size:.6rem; letter-spacing:.14em; text-transform:uppercase; color:var(--text-faint); font-weight:500; }
+  .txt td:first-child{ color:var(--text); font-weight:600; white-space:nowrap; }
+  .txt pre{ font-family:var(--font-mono); font-size:.86rem; line-height:1.5; color:var(--sand); background:#0f0d0b; border:1px solid var(--line); border-radius:3px; padding:.7rem .9rem; margin:0 0 .9rem; overflow-x:auto; }
+  .txt pre b{ color:var(--gold); }
+  kbd{ font-family:var(--font-mono); font-size:.78em; font-weight:600; color:var(--text); background:#2a2826; border:1px solid #3a3633; border-bottom-width:2px; border-radius:3px; padding:.02em .38em; white-space:nowrap; }
+  kbd.f{ background:#d9a03a; color:#1a1408; border-color:#b8862e; }
+  .ver{ border-left:2px solid var(--gold-soft); padding:.1rem 0 .1rem .9rem; margin:.4rem 0 .8rem; font-size:.92rem; color:var(--text-muted); }
+  .ver b{ font-family:var(--font-mono); font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); display:block; font-weight:500; }
+  details{ margin:.4rem 0 0; border-top:1px solid var(--line); padding-top:.7rem; }
+  summary{ cursor:pointer; font-family:var(--font-mono); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--terra); }
+  details p{ color:var(--text-muted); font-size:.92rem; margin:.6rem 0 0; }
+
+  .nav{ display:flex; gap:.6rem; margin-top:1.1rem; }
+  .nav button{ font-family:var(--font-mono); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; padding:.85rem 1.1rem; cursor:pointer; border-radius:2px; }
+  .nav .atras{ background:transparent; color:var(--text-muted); border:1px solid var(--line); }
+  .nav .sig{ flex:1; background:var(--gold); color:var(--bg); border:1px solid var(--gold); font-weight:600; }
+  .nav .sig:hover{ background:#f0bb55; }
+  .nav button:disabled{ opacity:.35; cursor:default; }
+  .tip{ font-family:var(--font-mono); font-size:.64rem; color:var(--text-faint); margin-top:.6rem; }
+
+  /* panel lateral */
+  .lado{ position:sticky; top:4.5rem; display:grid; gap:1rem; }
+  @media (max-width: 860px){ .lado{ position:static; order:-1; } }
+  .caja{ background:var(--bg-raised); border:1px solid var(--line); border-radius:3px; padding:.9rem 1rem; }
+  .caja .t{ font-family:var(--font-mono); font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:var(--text-faint); display:block; margin-bottom:.6rem; }
+  .aparatos{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:.4rem; }
+  .ap{ border:1px solid var(--line); border-radius:3px; padding:.5rem .4rem; text-align:center; font-family:var(--font-poster); text-transform:uppercase; font-size:.9rem; line-height:1.1; color:var(--text-faint); transition: all .2s; }
+  .ap small{ display:block; font-family:var(--font-mono); font-size:.55rem; letter-spacing:.08em; margin-top:.2rem; color:var(--text-faint); }
+  .ap.on{ border-color:var(--gold); color:var(--bg); background:var(--gold); box-shadow:0 0 14px rgba(232,176,74,.35); }
+  .ap.on small{ color:#3a2a0c; }
+  .ap.off{ opacity:.35; }
+  .capas{ display:grid; gap:.35rem; }
+  .capa{ display:flex; align-items:center; gap:.6rem; font-size:.88rem; color:var(--text-faint); padding:.3rem 0; border-bottom:1px solid var(--line-soft); }
+  .capa i{ width:10px; height:10px; border-radius:50%; background:var(--line); flex:0 0 auto; }
+  .capa.on{ color:var(--text); }
+  .capa.on i{ background:var(--terra); box-shadow:0 0 8px rgba(224,101,58,.7); animation: lat 1s infinite; }
+  .capa.nueva{ color:var(--gold); }
+  @keyframes lat{ 50%{ opacity:.45; } }
+  @media (prefers-reduced-motion: reduce){ .capa.on i{ animation:none; } }
+  .datos{ font-family:var(--font-mono); font-size:.72rem; color:var(--text-muted); display:grid; grid-template-columns:auto 1fr; gap:.25rem .8rem; }
+  .datos b{ color:var(--gold); font-weight:600; }
+</style>
+
+<div class="wrap">
+  <div class="brand"><a class="back" href="../">← Live set</a><span class="ctx"><span class="n">NAYA</span> · Clases de Producción · Live set</span></div>
+
+  <div class="cab">
+    <h1><small>Jam 01 · propuesta del día</small>Primer loop</h1>
+    <span class="meta">La menor · 124 BPM · unos 45 minutos</span>
+  </div>
+
+  <div class="bloques" id="bloques"></div>
+  <div class="barra"><i id="barra"></i></div>
+
+  <div class="escena">
+    <div>
+      <article class="paso" aria-live="polite">
+        <div class="num" id="num"></div>
+        <h2 id="titulo"></h2>
+        <div class="combo" id="combo"></div>
+        <div class="txt" id="txt"></div>
+        <div class="ver" id="ver"><b>Tenés que escuchar</b><span></span></div>
+        <details id="ayuda"><summary>No me sale</summary><p></p></details>
+      </article>
+      <div class="nav">
+        <button class="atras" id="atras">← Atrás</button>
+        <button class="sig" id="sig">Listo, siguiente →</button>
+      </div>
+      <p class="tip">También con las flechas del teclado. Tu avance queda guardado en este navegador.</p>
+    </div>
+    <div class="lado">
+      <div class="caja"><span class="t">Qué tocás ahora</span><div class="aparatos" id="aparatos"></div></div>
+      <div class="caja"><span class="t">Qué está sonando</span><div class="capas" id="capas"></div></div>
+      <div class="caja"><span class="t">La jam de hoy</span><div class="datos">
+        <span>Tono</span><b>La menor</b>
+        <span>Tempo</span><b>124 BPM</b>
+        <span>Acordes</span><b>Lam · Lam · Fa · Sol</b>
+        <span>Cuantización</span><b>1 Bar</b>
+        <span>Hoy descansa</span><span>BeatStep Pro</span>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var F = '<kbd class="f">FUNC</kbd>';
+  function K(t){ return '<kbd>'+t+'</kbd>'; }
+
+  var APARATOS = { ab:["Ableton","la compu"], apc:["APC40","clips y faders"], dt:["Digitakt","el beat"], mk:["microKORG","acordes"], gtr:["Guitarra","con efectos"], sc:["Scarlett","entradas"], bsp:["BeatStep","hoy descansa"] };
+  var CAPAS = { beat:"Beat del Digitakt", pad:"Acordes del microKORG (loop)", gtr:"Guitarra en vivo", lgtr:"Loop de guitarra", mkv:"microKORG en vivo" };
+
+  var BLOQUES = ["Preparar","El beat","Acordes en loop","Guitarra","Loop de guitarra","Tocar"];
+  var PASOS = [
+    {b:0, t:"La jam de hoy", d:[], s:[], p:"<p>Hoy armás <b>tu primer loop tocado</b>: un beat en el Digitakt, una vuelta de acordes del microKORG que queda sonando sola, y la guitarra con efectos encima. Al final, 10 minutos de improvisación grabados.</p><p>Todo en <b>La menor a 124 BPM</b>. No hace falta saber teoría: te digo qué notas tocar.</p><p>Tu setup: microKORG en la <b>IN 1</b> de la Scarlett, guitarra en la <b>IN 2</b> (con INST), Digitakt por USB con <b>Overbridge</b>, Scarlett a los Rokit.</p>"},
+    {b:0, t:"Las 3 pistas para tocar", d:["ab"], s:[], ab:"crear o revisar las pistas", p:"<p>En Ableton, vista Session (<kbd>Tab</kbd>), dejá estas pistas <b>en este orden</b>, porque son las columnas del APC40:</p><table><tr><th>#</th><th>Pista</th><th>Cómo</th></tr><tr><td>1</td><td>DIGITAKT</td><td>Pista MIDI con el plugin <b>Digitakt II</b> (Overbridge).</td></tr><tr><td>2</td><td>MK1</td><td>Audio From <b>Ext. In → 1</b>, Monitor <b>In</b>.</td></tr><tr><td>3</td><td>GUITARRA</td><td>Audio From <b>Ext. In → 2</b>, Monitor <b>In</b>.</td></tr></table><p>Estas tres son las que <b>escuchás en vivo</b>: lo que tocás suena siempre por ellas.</p>"},
+    {b:0, t:"Las 2 pistas para loopear", d:["ab"], s:[], ab:"dos pistas de audio nuevas (Cmd + T)", p:"<table><tr><th>#</th><th>Pista</th><th>Cómo</th></tr><tr><td>4</td><td>LOOP MK1</td><td>Audio From: <b>MK1</b>, abajo <b>Post FX</b>. Monitor <b>Off</b>.</td></tr><tr><td>5</td><td>LOOP GTR</td><td>Audio From: <b>GUITARRA</b>, abajo <b>Post FX</b>. Monitor <b>Off</b>.</td></tr></table><p>¿Por qué aparte? Porque en una pista con Monitor <b>In</b> no suenan los clips, solo lo que entra. Así, la pista 2 te deja tocar el microKORG en vivo y la 4 graba y repite lo que tocaste. Con <b>Post FX</b> la guitarra queda grabada <b>con</b> sus efectos.</p>", v:"Cinco pistas. En el APC40, las columnas 1 a 5 corresponden a esas pistas.", a:"Si en Audio From no aparece MK1 o GUITARRA, fijate que esas pistas existan y tengan nombre. Monitor Off es importante: si no, cuando grabes escuchás todo dos veces."},
+    {b:0, t:"Tempo, cuantización y guardar", d:["ab"], s:[], ab:"barra de arriba", p:"<ul><li>Tempo: <b>124</b>.</li><li>Cuantización global (el menú de arriba a la izquierda, al lado del metrónomo): <b>1 Bar</b>. Es lo que hace que los loops cierren justos.</li><li>Settings → Audio: Buffer <b>128</b>.</li><li>Guardá el set como <b>JAM 01</b> (<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>).</li></ul>"},
+
+    {b:1, t:"Patrón nuevo", d:["dt"], s:[], p:"<p>En el Digitakt: "+K("PTN")+" y una tecla de un patrón vacío (por ejemplo, <b>H02</b>). Si querés reusar el beat que ya hiciste, quedate en ese y saltá al paso siguiente.</p><p>Entrá a grabar con "+K("REC")+" (queda roja).</p>"},
+    {b:1, t:"Bombo, hats y clap", d:["dt"], s:["beat"], p:"<ul><li><b>Bombo</b> ("+K("TRK")+" + "+K("1")+"): pasos <b>1, 5, 9, 13</b>.</li><li><b>Hat</b>: pasos <b>3, 7, 11, 15</b>.</li><li><b>Clap o caja</b>: pasos <b>5 y 13</b>.</li></ul><p>Salí con "+K("REC")+".</p>", a:"Si una pista no suena, no tiene sample: cargale uno como en la clase 01 del Digitakt. Si el bombo es muy largo y redondo, en AMP bajá el DEC."},
+    {b:1, t:"Play desde el APC40", d:["apc","ab"], s:["beat"], p:"<p>Apretá <b>PLAY</b> en el APC40. Subí el fader <b>1</b> (DIGITAKT) hasta que suene cómodo, y dejalo más o menos a 3/4.</p>", v:"El beat sonando por los Rokit, y el medidor de la pista DIGITAKT moviéndose en Ableton.", a:"Si Ableton corre pero el Digitakt no arranca: dale PLAY al Digitakt a mano, alcanza para hoy. Para que arranque solo: en el Digitakt, ⚙ → MIDI CONFIG → SYNC con CLOCK RECEIVE y TRANSPORT RECEIVE, y en Ableton Settings → Link, Tempo & MIDI, Sync prendido en la salida del Digitakt II."},
+
+    {b:2, t:"Un sonido de pad", d:["mk"], s:["beat"], p:"<p>En el microKORG, elegí un programa de <b>pad</b>, cuerdas o algo largo y suave. Probá dos o tres y quedate con uno.</p><p>Tocá una tecla y subí el fader <b>2</b> (MK1) del APC40 hasta que se escuche parejo con el beat.</p>", a:"Si no suena nada: fijate que la luz de Gain 1 de la Scarlett se mueva cuando tocás. Si se mueve pero no se escucha, revisá que la pista MK1 esté en Monitor In y con Audio From Ext. In 1."},
+    {b:2, t:"La vuelta de acordes", d:["mk"], s:["beat","mkv"], p:"<p>Una vuelta de <b>4 compases</b>, un acorde por compás. Cambiás justo en el <b>1</b> de cada compás (el primer bombo):</p><table><tr><th>Compás</th><th>Acorde</th><th>Teclas</th></tr><tr><td>1</td><td>La menor</td><td>La · Do · Mi</td></tr><tr><td>2</td><td>La menor</td><td>La · Do · Mi</td></tr><tr><td>3</td><td>Fa</td><td>Fa · La · Do</td></tr><tr><td>4</td><td>Sol</td><td>Sol · Si · Re</td></tr></table><p>Todas teclas blancas. Repetila varias veces hasta que te salga sin pensar.</p>", a:"Si tres notas juntas te cuestan, tocá solo la primera de cada acorde (La, La, Fa, Sol) con la mano izquierda. Ya funciona."},
+    {b:2, t:"Grabar el loop", d:["apc","mk"], s:["beat","mkv"], p:"<ol><li>En el APC40, apretá <b>Record Arm</b> de la columna <b>4</b> (LOOP MK1).</li><li>Mientras tocás la vuelta, apretá el <b>primer cuadrado de la columna 4</b> un poco antes de que empiece la vuelta: la grabación arranca en el próximo compás.</li><li>Tocá los 4 compases.</li><li>Durante el compás 4, apretá <b>el mismo cuadrado</b> otra vez: corta justo al terminar y empieza a repetir.</li></ol>", v:"Tus acordes repitiéndose solos, en loop y a tempo.", a:"Si quedó largo o corto: Cmd + Z (o seleccioná el clip y Delete) y otra vez. Lo más común es apretar el cierre tarde: hacelo apenas empieza el compás 4."},
+    {b:2, t:"Manos libres", d:["apc"], s:["beat","pad"], p:"<p>Apagá el <b>Record Arm</b> de la columna 4. Soltá el microKORG: los acordes siguen sonando solos.</p><p>Probá el fader <b>4</b>: es el volumen del loop. El fader 2 ahora es el microKORG <b>en vivo</b>, para cuando quieras tocar algo encima.</p>"},
+
+    {b:3, t:"Los efectos de la guitarra", d:["ab"], s:["beat","pad"], ab:"efectos en la pista GUITARRA", p:"<p>Arrastrá a la pista 3 (GUITARRA), en este orden:</p><table><tr><th>Efecto</th><th>Ajuste para hoy</th></tr><tr><td>Pedal o Amp</td><td>Overdrive suave (Gain bajo). Si preferís limpio, saltealo.</td></tr><tr><td>Echo</td><td>Modo sincronizado, tiempo <b>3/16</b> (corchea con puntillo), Feedback <b>40%</b>, Dry/Wet <b>30%</b>.</td></tr><tr><td>Reverb</td><td>Decay unos <b>3 s</b>, Dry/Wet <b>25%</b>.</td></tr></table>", a:"Si no tenés Pedal ni Amp (dependen de la versión de Live), arrancá con Echo y Reverb: alcanza y sobra."},
+    {b:3, t:"Ganancia de la guitarra", d:["gtr","sc"], s:["beat","pad"], p:"<p>Volumen de la guitarra al <b>máximo</b>. En la Scarlett, botón <b>INST</b> de la entrada 2 prendido, y subí <b>Gain 2</b> mientras rasgás fuerte: la luz verde, que llegue como mucho a amarillo, <b>nunca rojo</b>.</p><p>Después subí el fader <b>3</b> del APC40.</p>"},
+    {b:3, t:"Dónde tocar", d:["gtr"], s:["beat","pad","gtr"], p:"<p>La <b>pentatónica de La menor</b>, en el traste 5. Cualquier nota de acá suena bien sobre los acordes:</p><pre>e |--<b>5</b>-----8--|\nB |--5-----8--|\nG |--5--7-----|\nD |--5--<b>7</b>-----|\nA |--5--7-----|\nE |--<b>5</b>-----8--|</pre><p>Las <b>negritas</b> son La, la nota “casa”: si te perdés, volvé a una de esas.</p><p>La regla de hoy: <b>tocá poco y dejá espacio</b>. Una nota, y escuchá cómo el delay te contesta.</p>"},
+
+    {b:4, t:"Una frase de 4 compases", d:["gtr"], s:["beat","pad","gtr"], p:"<p>Buscá algo simple para loopear, una de estas dos:</p><ul><li><b>Frase</b>: 2 o 3 notas que se repiten (por ejemplo, La – Do – Re), con espacio entre medio.</li><li><b>Textura</b>: una nota larga por compás, dejando que el delay y la reverb hagan el resto.</li></ul><p>Tocala varias veces encima de los acordes hasta que te guste.</p>"},
+    {b:4, t:"Grabarla", d:["apc","gtr"], s:["beat","pad","gtr"], p:"<p>Igual que con el microKORG, pero en la columna <b>5</b> (LOOP GTR):</p><ol><li><b>Record Arm</b> de la columna 5.</li><li>Primer cuadrado de la columna 5, un poco antes del compás.</li><li>4 compases tocando.</li><li>Mismo cuadrado durante el compás 4.</li><li>Apagá el Record Arm.</li></ol>", v:"Tu frase de guitarra repitiéndose, con los efectos incluidos.", a:"Si el loop no tiene efectos, en LOOP GTR fijate que Audio From diga GUITARRA y Post FX (no Ext. In)."},
+    {b:4, t:"Encima del loop", d:["gtr"], s:["beat","pad","lgtr","gtr"], p:"<p>Ahora suenan tres capas solas. Tocá la guitarra en vivo encima: <b>en otra zona del mástil</b> (más aguda, traste 8 en adelante) para no pisar tu loop.</p><p>Probá bajar el fader 5 cuando tocás y subirlo cuando parás: es un diálogo con vos mismo.</p>"},
+
+    {b:5, t:"Grabar todo", d:["apc","ab"], s:["beat","pad","lgtr"], ab:"grabación en el Arrangement", p:"<p>Para grabar la jam entera: apretá el <b>● de grabar</b> de arriba en Ableton (o <b>REC</b> en el APC40) y después <b>PLAY</b>. Todo lo que pase en Session, clips, faders y lo que toques en vivo, queda grabado en el Arrangement.</p><p>Antes: en la pista 1, Arm <b>apagado</b>. Si querés tener también el audio del Digitakt, armá la pista <b>DT AUDIO</b> como vimos (Audio From: DIGITAKT, Monitor Off) y armala.</p>"},
+    {b:5, t:"10 minutos de jam", d:["apc","gtr","mk","dt"], s:["beat","pad","lgtr","gtr","mkv"], p:"<p>Una idea de recorrido, sin frenar aunque te equivoques:</p><table><tr><th>Minuto</th><th>Qué hacés</th></tr><tr><td>0–2</td><td>Beat y acordes solos. Entrás de a poco con la guitarra.</td></tr><tr><td>2–4</td><td>Lanzás el loop de guitarra y tocás encima.</td></tr><tr><td>4–6</td><td>Sacás el beat (fader 1 abajo, o el botón <b>Activator</b> de la columna 1). Quedan acordes y guitarra.</td></tr><tr><td>6–8</td><td>Vuelve el beat de golpe, en el 1 de un compás. Probá algo nuevo: tocá el microKORG en vivo encima.</td></tr><tr><td>8–10</td><td>Bajás faders de a uno hasta dejar solo el loop de guitarra. STOP.</td></tr></table>"},
+    {b:5, t:"Guardar y anotar", d:["ab","dt"], s:[], p:"<ul><li>Ableton: <kbd>Cmd</kbd> + <kbd>S</kbd>.</li><li>Digitakt: mantené "+F+" y tocá "+K("⚙")+" (Save Proj).</li><li>Escuchá un pedacito de la grabación, no toda.</li><li>Anotá en la <a href='../#bitacora'>bitácora</a> una cosa que salió bien y una para mejorar. Etapa: <b>2</b>.</li></ul>"}
+  ];
+
+  /* ---------- panel ---------- */
+  var apDiv = document.getElementById("aparatos"), capDiv = document.getElementById("capas");
+  Object.keys(APARATOS).forEach(function(k){
+    var d = document.createElement("div"); d.className = "ap"; d.dataset.k = k;
+    d.innerHTML = APARATOS[k][0] + "<small>" + APARATOS[k][1] + "</small>";
+    apDiv.appendChild(d);
+  });
+  Object.keys(CAPAS).forEach(function(k){
+    var d = document.createElement("div"); d.className = "capa"; d.dataset.k = k;
+    d.innerHTML = "<i></i><span>" + CAPAS[k] + "</span>";
+    capDiv.appendChild(d);
+  });
+  function pintarPanel(p){
+    var prev = i > 0 ? PASOS[i-1].s : [];
+    [].forEach.call(apDiv.children, function(d){
+      d.classList.toggle("on", p.d.indexOf(d.dataset.k) > -1);
+      d.classList.toggle("off", d.dataset.k === "bsp");
+    });
+    [].forEach.call(capDiv.children, function(d){
+      var on = p.s.indexOf(d.dataset.k) > -1;
+      d.classList.toggle("on", on);
+      d.classList.toggle("nueva", on && prev.indexOf(d.dataset.k) < 0);
+    });
+  }
+
+  /* ---------- motor (el mismo de las prácticas) ---------- */
+  var KEY = "naya-live-jam-01";
+  var i = 0, hechos = {};
+  try{ var s = JSON.parse(localStorage.getItem(KEY)) || {}; i = Math.min(s.i||0, PASOS.length-1); hechos = s.h || {}; }catch(e){}
+  function guardar(){ try{ localStorage.setItem(KEY, JSON.stringify({i:i, h:hechos})); }catch(e){} }
+
+  var bl = document.getElementById("bloques");
+  BLOQUES.forEach(function(n, b){
+    var btn = document.createElement("button"); btn.textContent = b+" · "+n;
+    btn.addEventListener("click", function(){ for(var j=0;j<PASOS.length;j++){ if(PASOS[j].b===b){ ir(j); break; } } });
+    bl.appendChild(btn);
+  });
+
+  var terminado = false;
+  function ir(n){
+    terminado = false;
+    i = Math.max(0, Math.min(PASOS.length-1, n));
+    var p = PASOS[i];
+    document.getElementById("num").textContent = "Bloque "+p.b+" · "+BLOQUES[p.b]+" · paso "+(i+1)+" de "+PASOS.length;
+    document.getElementById("titulo").textContent = p.t;
+    document.getElementById("combo").textContent = p.ab ? "En Ableton · " + p.ab : "";
+    document.getElementById("txt").innerHTML = p.p;
+    var v = document.getElementById("ver"); v.style.display = p.v ? "" : "none"; v.querySelector("span").textContent = p.v || "";
+    var a = document.getElementById("ayuda"); a.style.display = p.a ? "" : "none"; a.open = false; a.querySelector("p").textContent = p.a || "";
+    pintarPanel(p);
+    document.getElementById("atras").disabled = i === 0;
+    document.getElementById("sig").textContent = i === PASOS.length-1 ? "Terminé la jam ✓" : "Listo, siguiente →";
+    [].forEach.call(bl.children, function(btn, b){
+      btn.classList.toggle("act", b === p.b);
+      var todos = PASOS.every(function(q, j){ return q.b !== b || hechos[j]; });
+      btn.classList.toggle("ok", todos && b !== p.b);
+    });
+    document.getElementById("barra").style.width = (Object.keys(hechos).length / PASOS.length * 100) + "%";
+    guardar();
+  }
+  function fin(){
+    hechos[i] = 1; guardar(); terminado = true;
+    document.getElementById("barra").style.width = "100%";
+    document.getElementById("num").textContent = "Terminado";
+    document.getElementById("titulo").textContent = "¡Primera jam! 🎸";
+    document.getElementById("combo").textContent = "";
+    document.getElementById("ver").style.display = "none";
+    document.getElementById("ayuda").style.display = "none";
+    document.getElementById("txt").innerHTML = "<p>Tenés un beat, un loop de acordes, un loop de guitarra y 10 minutos grabados. Eso ya es un live.</p><p>Mañana, la próxima propuesta. Si querés repetir esta, cambiá solo una cosa: otro sonido de pad, otra frase de guitarra u otro beat.</p>";
+    document.getElementById("sig").textContent = "Volver al live set →";
+  }
+  function avanzar(){
+    if(terminado){ location.href = "../#jams"; return; }
+    if(i === PASOS.length-1){ fin(); }
+    else { hechos[i] = 1; ir(i+1); }
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  document.getElementById("sig").addEventListener("click", avanzar);
+  document.getElementById("atras").addEventListener("click", function(){ ir(i-1); });
+  document.addEventListener("keydown", function(e){
+    if(e.target.closest("input,textarea")) return;
+    if(e.key === "ArrowRight") avanzar();
+    if(e.key === "ArrowLeft") ir(i-1);
+  });
+  ir(i);
+})();
+</script>
+</html>
