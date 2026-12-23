@@ -230,6 +230,15 @@
   .jam .je.ok{ background: var(--gold); border-color: var(--gold); color: var(--bg); font-weight:600; }
   .jam .jd{ grid-column: 2 / -1; color: var(--text-muted); font-size:.9rem; line-height:1.45; }
   footer{ border-top:1px solid var(--line); padding-top:1.2rem; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; font-family: var(--font-mono); font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color: var(--text-faint); }
+
+
+  /* EP */
+  .ciclo{ display:grid; grid-template-columns: repeat(4, 1fr); gap:.4rem; margin: 1rem 0 1.2rem; }
+  .ciclo div{ border:1px solid var(--line); border-radius:3px; padding:.75rem .8rem; }
+  .ciclo b{ display:block; font-family: var(--font-poster); font-weight:400; text-transform:uppercase; font-size:1.15rem; line-height:1; color: var(--gold); margin-bottom:.3rem; }
+  .ciclo span{ font-size:.84rem; line-height:1.4; color: var(--text-muted); display:block; }
+  .ciclo i{ font-style:normal; font-family: var(--font-mono); font-size:.6rem; color: var(--text-faint); }
+  @media (max-width:640px){ .ciclo{ grid-template-columns: 1fr 1fr; } }
 </style>
 
 <div class="wrap">
@@ -249,6 +258,7 @@
 
   <nav class="toc" aria-label="Secciones">
     <a href="#jams">Jams</a>
+    <a href="#ep">EP</a>
     <a href="#equipo">01 Equipo</a>
     <a href="#conexiones">02 Conexiones</a>
     <a href="#reloj">03 Reloj y MIDI</a>
@@ -271,6 +281,38 @@
       <div class="jam"><span class="jn">04</span><span class="jt">Un lead en Ableton</span><span class="jd">SEQ2 toca un sinte de Ableton. Filtros con las perillas.</span><span class="je">pronto</span></div>
       <div class="jam"><span class="jn">05</span><span class="jt">El Digitakt por pistas</span><span class="jd">Bombo, hats y clap separados con Overbridge, cada uno con su fader.</span><span class="je">pronto</span></div>
     </div>
+  </section>
+
+  <!-- ===================== EP ===================== -->
+  <section class="mod" id="ep">
+    <div class="mod-head"><span class="mod-num">EP</span><h2>El EP de la noche</h2></div>
+    <p class="sec-nota">5 o 6 tracks: electrónica con barrio adentro. Sirven para el live, para el EP y para la obra.</p>
+
+    <p>La obra (poemario, teatro danza, <b>las anécdotas de un año de noche</b>) le da el hilo: cada track es un momento de la noche. Lo que lo diferencia del tango-tech o la cumbia-tech de fiesta: que lo de barrio <b>cambie la forma</b> del track (el arrastre del tango, el rubato, una cumbia que se rompe), no que vaya encima de un 4x4.</p>
+
+    <h3>Cómo se trabaja cada track</h3>
+    <div class="ciclo">
+      <div><i>1</i><b>Tocar</b><span>El live es el borrador. Improvisás hasta encontrar qué funciona.</span></div>
+      <div><i>2</i><b>Grabar</b><span>Siempre, multipista. Cada sesión es material en bruto.</span></div>
+      <div><i>3</i><b>Producir</b><span>Te sentás sobre lo mejor que salió: editar, ordenar, mezclar.</span></div>
+      <div><i>4</i><b>Volver</b><span>Lo producido vuelve al live como stems o escenas, y lo seguís deformando.</span></div>
+    </div>
+
+    <h3>Los tracks</h3>
+    <p>Cada track se arma en <b>módulos</b>: base, motivo, pico, salida y transición. Así sale una versión EP cerrada, una versión obra en stems (para que estiren o corten la escena) y una versión live.</p>
+    <div class="jams">
+      <div class="jam"><span class="jn">1</span><span class="jt">Folklore · la Negra Sosa</span><span class="jd">Previa, atardecer.</span></div>
+      <div class="jam"><span class="jn">2</span><span class="jt">Rocanrol / indie</span><span class="jd">Salida, la calle.</span></div>
+      <div class="jam"><span class="jn">3</span><span class="jt">Techno + tango</span><span class="jd">La milonga, lo oscuro.</span></div>
+      <div class="jam"><span class="jn">4</span><span class="jt">Cumbia bien cumbia</span><span class="jd">El baile popular.</span></div>
+      <div class="jam"><span class="jn">5</span><span class="jt">Can't get out of my head</span><span class="jd">Amanecer.</span></div>
+      <div class="jam"><span class="jn">6</span><span class="jt">Vals criollo</span><span class="jd">Opción, sin lugar fijo todavía.</span></div>
+    </div>
+    <div class="hacelo" style="margin-bottom:1.4rem"><span class="t">El tablero</span><p>Estados, módulos, BPM y notas se cargan ahí. Se guarda en la nube: lo ves igual en la compu y en el celu, entrando con tu cuenta de Claude.</p><a class="btn" style="display:inline-block;text-decoration:none" href="https://claude.ai/artifact/5fdDEepRuzVUrhkNG6ZvQf">Abrir el tablero</a></div>
+    <div id="ep-viejo" hidden><p>En este navegador quedaron notas de la versión anterior:</p><pre id="ep-viejo-txt" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></div>
+
+    <div class="idea"><span class="t">Idea · un mismo banco de sonido</span><p>Para que suene a una obra y no a una playlist, grabá tu propia noche y usala en todos los tracks: voces en la puerta del boliche, el bondi, un mozo, la lluvia, una milonga de fondo, un bandoneón. Una carpeta <b>BANCO NOCHE</b> en el Digitakt y en Ableton.</p></div>
+    <div class="ojo"><span class="t">Ojo · samples con dueño</span><p>Para pasarlo a sellos y a la obra, no sampleés las grabaciones originales (La Cigarra, “Que nadie sepa mi sufrir”, los Redondos): hace falta permiso de quien tiene los derechos. Re-grabá la melodía o la voz vos o con alguien que cante, o dejá la referencia en el gesto y la armonía.</p></div>
   </section>
 
   <!-- ===================== 01 EQUIPO ===================== -->
@@ -861,6 +903,12 @@
     document.querySelectorAll("[data-ck]").forEach(function(c){ c.checked = false; });
     estCk = {}; store(KEY_CK, estCk);
   });
+
+  /* ---------- EP: notas que hayan quedado de la versión local ---------- */
+  var epViejo = store("naya-ep");
+  if(epViejo && (epViejo.nombre || Object.keys(epViejo.tr || {}).some(function(k){ return Object.keys(epViejo.tr[k]).length; }))){
+    $("#ep-viejo-txt").textContent = JSON.stringify(epViejo, null, 1); $("#ep-viejo").hidden = false;
+  }
 })();
 </script>
 
